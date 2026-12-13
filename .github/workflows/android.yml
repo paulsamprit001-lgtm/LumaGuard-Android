@@ -24,16 +24,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
       - name: Extract Android project
         run: |
           unzip -q LumaGuard-Android-Source.zip
-          test -f chroma-android/gradlew
+          test -f chroma-android/build.gradle.kts
+          test -f chroma-android/app/build.gradle.kts
 
       - name: Build debug APK
         working-directory: chroma-android
-        run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
